@@ -1,15 +1,17 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        freqS = {}
-        freqT = {}
-
+        hashtable_s = {}
+        hashtable_t = {}
         if len(s) != len(t):
             return False
-
-        for c in s:
-            freqS[c] = freqS.get(c, 0) + 1
-        
-        for c in t:
-            freqT[c] = freqT.get(c, 0) + 1
-        
-        return freqS == freqT
+        for char in s:
+            if char not in hashtable_s:
+                hashtable_s[char] = 1
+            else:
+                hashtable_s[char] += 1
+        for char in t:
+            if char not in hashtable_t:
+                hashtable_t[char] = 1
+            else:
+                hashtable_t[char] += 1
+        return hashtable_t == hashtable_s
