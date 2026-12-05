@@ -1,13 +1,15 @@
-from collections import defaultdict
-
 class Solution:
-    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        answers_dict = defaultdict(list)
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        groups = {}
 
         for word in strs:
-            alphabet_arr = [0] * 26
+            counts = [0] * 26
             for char in word:
-                alphabet_arr[ord(char) - ord('a')] += 1
-            key = tuple(alphabet_arr)
-            answers_dict[key].append(word)
-        return list(answers_dict.values())
+                index = ord(char) - ord('a')
+                counts[index] += 1
+            new_key = tuple(counts)
+            if new_key not in groups:
+                groups[new_key] = [word]
+            else:
+                groups[new_key].append(word)
+        return list(groups.values())
